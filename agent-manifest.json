@@ -1,0 +1,9 @@
+{
+  "brand":"Access Atlas",
+  "networks":[{"name":"access_atlas","front_man":"access_guide","hocon":"./access.network.json","description":"Compare campus accessibility resources with evidence and uncertainty.","tags":["accessibility","education"]}],
+  "llm_router":{"base_url":"https://api.otari.ai/api/v1","byok_router":"https://api.otari.ai/api/v1","mock":false},
+  "allowed_peers":[],
+  "peer_policy":{"mode":"closed","deny_origins":[]},
+  "deployment":{"mode":"static","self_contained_runtime":true,"direct_byok":true},
+  "actions":{"version":1,"module":"./site-actions.js","agentTools":["search_spaces","compare_spaces","audit_evidence"]}
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c38"><title>Access Atlas · Campus access explorer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Access Atlas home"><span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10 15 6l10 4 10-4v24l-10 4-10-4-10 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 6v24m10-20v24" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="17" r="4" fill="currentColor"/></svg></span><span>Access <strong>Atlas</strong><small>CAMPUS INTELLIGENCE</small></span></a>
+  <div class="top-actions"><span class="demo-pill"><i></i><span data-i="demo">Demo dataset</span></span><button id="language" class="language" aria-label="Switch language">VI / EN</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="line"></span> <span data-i="explorer">CAMPUS ACCESS EXPLORER</span></div>
+      <h1 data-i="title">Find a space that works for you.</h1>
+      <p data-i="intro">Compare campus spaces by access features, walking time and the evidence behind each detail.</p>
+      <div class="hero-note"><span class="shield">◇</span><span data-i="privacy">No diagnosis or personal details required</span></div>
+    </div>
+    <div class="map" aria-label="Illustrative campus map">
+      <svg viewBox="0 0 440 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#b2c9b8" stroke-width=".7"/></pattern></defs>
+        <rect width="440" height="250" fill="#dce8d8"/><rect width="440" height="250" fill="url(#grid)"/>
+        <path d="M-20 174 104 144 205 151 291 104 460 69M174 -20 194 64 207 151 245 270" stroke="#f8f6df" stroke-width="20" fill="none"/>
+        <path d="M-20 174 104 144 205 151 291 104 460 69M174 -20 194 64 207 151 245 270" stroke="#b1c2a8" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+        <g fill="#b0c7af" stroke="#89a88e" stroke-width="1.5">
+          <path d="m75 41 74-15 12 53-73 16z"/><path d="m301 40 84-17 13 53-84 18z"/>
+          <path d="m178 103 47-8 9 35-48 9z"/><path d="m22 146 55-11 13 45-56 12z"/>
+          <path d="m211 188 63-13 12 49-64 13z"/><path d="m96 186 45-10 9 39-45 10z"/>
+        </g><g fill="#86aa91"><circle cx="34" cy="75" r="8"/><circle cx="52" cy="63" r="6"/><circle cx="268" cy="46" r="9"/><circle cx="282" cy="60" r="6"/><circle cx="355" cy="175" r="10"/><circle cx="377" cy="157" r="8"/><circle cx="322" cy="211" r="7"/></g>
+      </svg>
+      <div id="map-pins"></div><span class="map-caption" data-i="map">ILLUSTRATIVE CAMPUS</span>
+    </div>
+  </section>
+  <div class="workspace">
+    <aside class="filters">
+      <div class="section-kicker">01 / <span data-i="preferences">PREFERENCES</span></div>
+      <h2 data-i="filterTitle">Access filters</h2>
+      <p class="muted" data-i="filterHelp">Choose the features you need. Unknown details remain visible.</p>
+      <fieldset><legend data-i="features">Access features</legend><div id="features" class="feature-list"></div></fieldset>
+      <label class="field-label" for="type" data-i="spaceType">Space type</label>
+      <select id="type"></select>
+      <label class="field-label" for="minutes"><span data-i="walk">Walking time</span><strong id="minute-label">15 min</strong></label>
+      <input id="minutes" type="range" min="1" max="15" value="15">
+      <div class="range-ends"><span>1 min</span><span>15 min</span></div>
+      <button id="reset" class="reset" data-i="reset">Reset filters</button>
+      <details class="dataset"><summary>Campus dataset</summary><p class="muted">Load a JSON file of public facilities information. Files stay in this tab.</p>
+        <label class="file-label">Import JSON <input type="file" id="import-data" accept=".json,application/json"></label>
+        <button id="sample-data" class="reset">Download sample JSON</button>
+        <button id="restore-data" class="reset">Restore demo data</button><p id="data-status" role="status" class="muted"></p>
+      </details>
+    </aside>
+    <section class="results" aria-labelledby="results-title">
+      <div class="section-kicker">02 / <span data-i="discovery">DISCOVERY</span></div>
+      <div class="results-head"><div><h2 id="results-title" data-i="spaces">Campus spaces</h2><p id="count" class="muted" aria-live="polite"></p></div><span class="sort-tag" data-i="ranked">Ranked by fit</span></div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden data-i="empty">No spaces match these filters. Try a longer walking time or another space type.</div>
+    </section>
+  </div>
+  <section class="agent-panel">
+    <div><div class="section-kicker">03 / <span data-i="network">AGENT NETWORK</span></div><h2 data-i="agentTitle">How matches are checked</h2><p class="muted" data-i="agentHelp">A browser-based matcher ranks records and an evidence reviewer checks their sources.</p></div>
+    <div class="agent-flow"><span>01 <b data-i="match">Match</b></span><em>→</em><span>02 <b data-i="review">Review</b></span><em>→</em><span>03 <b data-i="guide">Guide</b></span></div>
+    <details><summary data-i="trace">View latest agent trace</summary><pre id="trace"></pre></details>
+    <button id="start-agent">Open AI agent console</button>
+    <details id="ai-details"><summary data-i="ai">Optional AI agent console</summary><p data-i="aiHelp">Connect your own model key to run the published agent network. Messages and relevant campus records are sent to the provider you choose. Only import public facilities data.</p><div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="settings"></div><div data-ns-slot="chat"></div></div><p id="ai-status" role="status"></p></details>
+  </section>
+  <footer><span data-i="footer">Access Atlas · Illustrative records only. Verify access with campus staff before travelling.</span><a href="./agent-manifest.json" data-i="manifest">Agent manifest</a></footer>
+</main>
+<div class="compare-bar" id="compare-bar" hidden><span id="selection" aria-live="polite"></span><button id="clear" class="ghost" data-i="clear">Clear</button><button id="compare" data-i="compare" disabled>Compare spaces</button></div>
+<dialog id="dialog"><div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Close">×</button></div><div id="dialog-body"></div></dialog>
+</body>
+</html>
